@@ -1,0 +1,24 @@
+{
+  "name": "laude-code-review",
+  "version": "1.0.0",
+  "description": "AI-powered code review dashboard with real-time collaboration",
+  "type": "module",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "deploy": "npm run build && vercel --prod",
+    "build:frontend": "vite build"
+  },
+  "dependencies": {
+    "socket.io-client": "^4.7.5",
+    "chart.js": "^4.4.1",
+    "marked": "^12.0.2"
+  },
+  "devDependencies": {
+    "vite": "^5.2.0"
+  }
+}
