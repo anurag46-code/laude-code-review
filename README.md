@@ -1,213 +1,145 @@
-# Laude Code Review Dashboard
+# Laude Code Review
 
-A stunning AI-powered code review dashboard with real-time collaboration features, built to showcase modern web development practices.
+An AI-powered code review dashboard with real-time collaboration features.
 
-## ✨ Features
+## Features
 
-### 🎨 Beautiful UI
-- **Dark Theme**: Elegant dark interface with modern gradients
-- **Responsive Design**: Fully mobile-friendly with adaptive layouts
-- **Smooth Animations**: CSS transitions and micro-interactions
-- **Professional Typography**: Inter font family for optimal readability
+- 🤖 **AI-Powered Analysis**: Automated code review using OpenAI
+- 👥 **Real-time Collaboration**: Team-based code review sessions
+- 📊 **Analytics Dashboard**: Review metrics and team performance
+- 🔗 **GitHub Integration**: Connect with GitHub repositories
+- 💬 **Team Chat**: Real-time messaging during reviews
+- 📈 **Review Analytics**: Track review metrics over time
 
-### 🤖 AI-Powered Analysis
-- **Real-time Code Analysis**: Live scanning and suggestions
-- **Security Scanning**: Automated vulnerability detection
-- **Performance Insights**: Code optimization recommendations
-- **Quality Metrics**: Automated code quality scoring
+## Tech Stack
 
-### 👥 Team Collaboration
-- **Real-time Chat**: Live messaging between team members
-- **Online Status**: Team member presence indicators
-- **Comment System**: Inline code comments with threading
-- **Live Updates**: Real-time synchronization across devices
+### Frontend
+- **Framework**: Vite + Vanilla JavaScript
+- **Styling**: CSS3 with Flexbox/Grid
+- **Charts**: Chart.js
+- **Icons**: Font Awesome
+- **Fonts**: Google Fonts (Inter)
 
-### 📊 Analytics & Insights
-- **Review Metrics**: Track review completion rates and timelines
-- **Quality Dashboard**: Visualize code quality trends
-- **Team Performance**: Monitor individual and team contributions
-- **GitHub Integration**: Connect with your repositories
+### Backend
+- **Runtime**: Node.js
+- **Framework**: Express.js
+- **WebSockets**: Socket.io
+- **Database**: SQLite (development) / PostgreSQL (production)
+- **Authentication**: JWT + GitHub OAuth
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Prerequisites
-- Node.js 16+ 
+- Node.js 18+
 - npm or yarn
 
 ### Installation
 
-1. **Clone the repository**
+1. Clone the repository:
 ```bash
-git clone <repository-url>
+git clone https://github.com/your-username/laude-code-review.git
 cd laude-code-review
 ```
 
-2. **Install dependencies**
+2. Install dependencies:
 ```bash
+# Frontend dependencies
 npm install
+
+# Backend dependencies
+cd backend
+npm install
+cd ..
 ```
 
-3. **Start development server**
+3. Set up environment variables:
 ```bash
+cp backend/.env.example backend/.env
+```
+
+Edit `backend/.env` with your configuration:
+```env
+NODE_ENV=development
+PORT=3001
+JWT_SECRET=your-jwt-secret
+GITHUB_CLIENT_ID=your-github-client-id
+GITHUB_CLIENT_SECRET=your-github-client-secret
+OPENAI_API_KEY=your-openai-api-key
+```
+
+4. Start the development servers:
+```bash
+# Terminal 1 - Backend
+cd backend
+npm run dev
+
+# Terminal 2 - Frontend
 npm run dev
 ```
 
-4. **Build for production**
-```bash
-npm run build
-```
+The application will be available at `http://localhost:3000`
 
-## 🛠️ Tech Stack
-
-- **Frontend**: HTML5, CSS3, Vanilla JavaScript (ES6+)
-- **Build Tool**: Vite (fast builds and HMR)
-- **Charts**: Chart.js for data visualization
-- **Real-time**: Socket.io for live collaboration
-- **Deployment**: Vercel for seamless hosting
-
-## 🎯 Project Structure
-
-```
-laude-code-review/
-├── src/
-│   ├── main.js          # Main application logic
-│   └── styles.css       # Complete styling system
-├── index.html           # Main HTML structure
-├── package.json         # Dependencies and scripts
-├── vite.config.js       # Vite configuration
-└── vercel.json          # Deployment configuration
-```
-
-## 🌐 Deployment
+## Deployment
 
 ### Vercel Deployment
 
-1. **Connect GitHub repository** to Vercel
-2. **Auto-deploy** on push to main branch
-3. **Custom domain** configuration available
-4. **Environment variables** for API keys
+This project is configured for automatic deployment to Vercel:
 
-### Manual Deployment
+1. Connect your GitHub repository to Vercel
+2. Set up environment variables in Vercel dashboard
+3. Push to main branch for automatic deployment
 
-```bash
-# Build the project
-npm run build
-
-# Deploy to any static hosting service
-# The dist/ folder contains optimized production files
-```
-
-## 🔧 Configuration
-
-### Environment Variables
-
-Create a `.env` file for local development:
+### Environment Variables for Production
 
 ```env
-VITE_API_URL=your_api_url
-VITE_SOCKET_URL=your_socket_url
-VITE_GITHUB_TOKEN=your_github_token
+NODE_ENV=production
+PORT=3001
+FRONTEND_URL=https://your-domain.com
+JWT_SECRET=your-production-jwt-secret
+GITHUB_CLIENT_ID=your-production-github-client-id
+GITHUB_CLIENT_SECRET=your-production-github-client-secret
+OPENAI_API_KEY=your-production-openai-api-key
+DATABASE_URL=postgresql://user:password@host:port/database
 ```
 
-### GitHub Integration
+## Project Structure
 
-To enable GitHub integration:
-
-1. Create a GitHub OAuth App
-2. Set the callback URL to your deployed app
-3. Configure environment variables
-4. Implement OAuth flow in the dashboard
-
-## 🎨 Customization
-
-### Theme Colors
-
-Modify CSS custom properties in `src/styles.css`:
-
-```css
-:root {
-  --bg-primary: #0f0f23;      /* Main background */
-  --accent-primary: #6366f1;   /* Primary accent */
-  --text-primary: #ffffff;     /* Main text color */
-}
+```
+laude-code-review/
+├── src/                 # Frontend source code
+│   ├── main.js         # Main application logic
+│   └── styles.css      # Application styles
+├── backend/            # Backend API server
+│   ├── routes/         # API routes
+│   ├── services/       # Business logic
+│   ├── sockets/        # WebSocket handlers
+│   └── server.js       # Server entry point
+├── dist/              # Built frontend files
+├── scripts/           # Utility scripts
+├── test/              # Test files
+└── vercel.json        # Vercel configuration
 ```
 
-### Adding New Features
+## API Endpoints
 
-1. **New Panels**: Add HTML structure and corresponding CSS/JS
-2. **API Integration**: Extend the main class with new methods
-3. **Real-time Features**: Add socket event handlers
-4. **Analytics**: Extend Chart.js configurations
+- `GET /api/health` - Health check
+- `POST /api/auth/github` - GitHub OAuth authentication
+- `GET /api/reviews` - Get code reviews
+- `POST /api/reviews` - Create new review
+- `GET /api/analytics` - Get review analytics
 
-## 🤝 Contributing
+## Contributing
 
 1. Fork the repository
 2. Create a feature branch
-3. Commit your changes
-4. Push to the branch
-5. Open a pull request
+3. Make your changes
+4. Add tests if applicable
+5. Submit a pull request
 
-## 📱 Mobile Experience
+## License
 
-The dashboard is fully responsive with:
-- Touch-friendly interface elements
-- Optimized layouts for small screens
-- Smooth scrolling and interactions
-- Mobile-first CSS approach
+MIT License - see LICENSE file for details
 
-## 🔒 Security Features
+## Support
 
-- XSS protection through proper sanitization
-- Secure WebSocket connections
-- Environment variable protection
-- GitHub token security best practices
-
-## 📊 Performance
-
-- **Fast Loading**: Optimized bundle size (~100KB)
-- **Lazy Loading**: Charts load on demand
-- **Caching**: Static assets properly cached
-- **CDN**: Global distribution via Vercel
-
-## 🎭 Demo Features
-
-### Live Demo
-Visit the deployed version at: [Your Vercel URL]
-
-### Sample Data
-- Pre-loaded sample code review
-- Simulated team collaboration
-- AI analysis with realistic timing
-- Real-time updates every 10-15 seconds
-
-## 📈 Analytics Integration
-
-The dashboard includes:
-
-1. **Review Completion Tracking**
-2. **Code Quality Scoring**
-3. **Team Activity Monitoring**
-4. **Performance Metrics**
-5. **Security Issue Tracking**
-
-## 🔮 Future Enhancements
-
-- [ ] GitHub Actions integration
-- [ ] Slack notifications
-- [ ] Advanced AI code suggestions
-- [ ] Multi-repository support
-- [ ] Advanced filtering and search
-- [ ] Export functionality
-- [ ] Mobile app version
-
-## 📄 License
-
-MIT License - feel free to use this project for personal or commercial purposes.
-
-## 🙏 Acknowledgments
-
-Built with modern web technologies and best practices. Special thanks to the open-source community for the amazing tools that make projects like this possible.
-
----
-
-**Built with ❤️ by Laude AI**
+For support and questions, please open an issue in the GitHub repository.
